@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderatör Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <header class="main-header">
+            <h1>Moderatör <span>Kontrol Merkezi</span></h1>
+            <p>Aktif soruyu yönetin, canlı cevapları takip edin ve oyuna gönderin.</p>
+        </header>
+
+        <main class="grid-container">
+            <!-- Sol Panel: Soru Yönetimi ve Tahta Durumu -->
+            <div class="left-column">
+                <section class="panel question-panel">
+                <h2>1. Aktif Soru Yönetimi</h2>
+                <div class="form-group">
+                    <label for="current-question">Halkın Ekranındaki Soru</label>
+                    <textarea id="current-question" rows="3" placeholder="Yeni soruyu buraya yazın..."></textarea>
+                </div>
+                <div class="row-buttons">
+                    <button id="btn-set-question" class="btn-primary">Soruyu Başlat / Güncelle</button>
+                    <button id="btn-clear-responses" class="btn-danger">Tüm Cevapları Tahtadan Sil</button>
+                </div>
+                <div class="status-box">
+                    <strong>Mevcut Soru:</strong> <span id="display-active-question">Satır boş...</span>
+                </div>
+            </section>
+            
+            <!-- Sol Alt Panel: Tahtaya Gönderilenler -->
+            <section class="panel board-panel" style="margin-top: 2rem;">
+                <h2>3. Tahtadaki Yanıtlar</h2>
+                <p class="subtitle" style="margin-bottom: 0.5rem;">Oyuna aktarılmış olan gruplanmış cevaplar (Maks: 6)</p>
+                <div class="board-header" style="display: grid; grid-template-columns: 3fr 1fr; padding-bottom: 0.5rem; border-bottom: 1px solid var(--surface-border); margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <span>Grup Adı</span>
+                    <span style="text-align: right;">Puan</span>
+                </div>
+                <ul id="board-responses-list" class="responses-list" style="max-height: 250px; min-height: 100px;">
+                    <li class="empty-state" style="padding: 1rem;">Tahtada henüz yanıt yok...</li>
+                </ul>
+            </section>
+        </div>
+
+            <!-- Sağ Panel: Gelen Yanıtlar ve Gruplama -->
+            <section class="panel responses-panel">
+                <h2>2. Canlı Yanıtlar</h2>
+                <p class="subtitle">Katılımcıların verdiği tüm yanıtlar aşağıda listelenir. Gruplamak istediklerinizi seçin, ortak bir isim verin ve oyuna gönderin.</p>
+                
+                <div class="list-header" style="grid-template-columns: 4fr 1fr;">
+                    <span>Katılımcı Yanıtı</span>
+                    <span style="text-align:center;">Seç</span>
+                </div>
+                
+                <ul id="responses-list" class="responses-list">
+                    <!-- Javascript ile dolacak -->
+                    <li class="empty-state">Henüz yanıt yok...</li>
+                </ul>
+
+                <div class="action-footer">
+                    <p style="text-align: left; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Seçtiğiniz yanıtları tek bir cevap olarak gruplayıp oyuna gönderin.</p>
+                    <div style="display: flex; gap: 1rem; align-items: stretch;">
+                        <input type="text" id="final-answer-input" placeholder="Bu gruba verilecek ortak isim (örn: ELMA)" style="flex: 2; padding: 0.8rem; border-radius: 8px; border: 2px solid var(--surface-border); background: rgba(0,0,0,0.2); color: white; outline: none; font-size: 1rem;">
+                        <button id="btn-push-to-game" class="btn-success" style="flex: 1; padding: 0.8rem; border-radius: 8px;">Seçilileri Tahtaya Ekle</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <div id="toast" class="toast hidden">
+            <div class="toast-message" id="toast-msg">İşlem başarılı!</div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
